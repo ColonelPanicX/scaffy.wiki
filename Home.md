@@ -8,7 +8,7 @@
 
 You can build however you want. Scaffy doesn't change that.
 
-But here's the thing: most projects, at some point, end up with questions that are hard to answer — *why did we make that decision? what are we working on right now? who was doing what?* — and the answers are scattered across chat logs, notes apps, and memory. When you're working with AI agents, that problem gets worse fast, because agents don't remember anything between sessions.
+But here's the thing: most projects, at some point, end up with questions that are hard to answer — *Why did we make that decision? What are we working on right now? Who was doing what?* — and the answers are scattered across chat logs, notes, apps, and memory. When you're working with AI agents, that problem gets worse fast, because agents don't remember anything between sessions.
 
 Scaffy adds a thin layer of structure that answers those questions without getting in your way:
 
