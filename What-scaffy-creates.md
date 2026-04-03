@@ -1,0 +1,156 @@
+# What scaffy creates
+
+When you run scaffy on a project, it generates a `.collab/` directory and a handful of root-level files. Here's what each one does and why it's there.
+
+---
+
+## The `.collab/` directory
+
+`.collab/` is your project's shared workspace. It's where you and your AI agents coordinate — not through the codebase, but alongside it. Everything scaffy puts in `.collab/` is plain Markdown or YAML, so it's human-readable first and agent-readable second.
+
+> **Note:** `.collab/` is gitignored by default. This is intentional — session logs, kanban state, and in-progress ideas are local artifacts. They're useful during active work but not something you want cluttering your repo history or leaking into code review.
+
+---
+
+### `collab-contract.md`
+
+**What it is:** The rules your AI agent follows during a session.
+
+This is probably the most important file in the workspace. It defines the three session trigger phrases (`OPEN SESSION`, `SAVE SESSION`, `CLOSE SESSION`), what an agent is expected to do in each case, and the guardrails that govern behavior — things like "don't run destructive commands without approval" and "never create kanban entries from ideas without sign-off."
+
+When you paste the initial prompt (more on that below), the agent reads this contract and commits the session protocols to its working context. From that point on, typing `OPEN SESSION` isn't just a phrase — it's a trigger that kicks off a specific, repeatable workflow.
+
+Think of it as the standing operating procedure for every session.
+
+---
+
+### `kanban-board.md`
+
+**What it is:** Your task board — the single source of truth for what's happening on the project.
+
+Sections: **Inbox** → **Backlog** → **Sprint Backlog** → **To Do** → **In Progress** → **Blocked** → **In Review** → **Done**
+
+Tasks follow this format:
+```
+- [ ] TASK-001: Short description (@owner) [p1] [area:backend] [type:feature]
+```
+
+The kanban board is intentionally simple — no external service, no login, no sync required. It's a Markdown file your agent can read, update, and reason about directly. When an agent closes a session, it writes task status changes here. When you open a new session, the agent reads this file first to understand where things stand.
+
+If you're connected to an external tracker (GitHub Issues, Jira, Linear), you can configure the contract to treat that as the authoritative source and use the kanban as a local snapshot.
+
+---
+
+### `context.md`
+
+**What it is:** Stable facts about the project that don't change session to session.
+
+Things like: tech stack, entry points, key file paths, build/test commands, naming conventions, known constraints. The kind of information you'd put in a README for a new developer — except this is specifically formatted for an agent to consume quickly.
+
+You fill this in during your first session (the initial prompt tells the agent to do a non-destructive recon and populate it). After that, you keep it updated as the project evolves.
+
+A good `context.md` means an agent can get oriented in seconds instead of asking basic questions or making assumptions.
+
+---
+
+### `project.yaml`
+
+**What it is:** Machine-readable metadata scaffy writes at scaffold time.
+
+```yaml
+project: my-project
+created: 04.03.2026
+governance_mode: standard
+platform: github
+license: mit
+```
+
+This file is what powers `scaffy --upgrade`. When you run an upgrade on an existing scaffold, scaffy reads `project.yaml` to know what options were originally selected, then diffs the current templates against what's on disk and adds anything missing — without touching files that already exist.
+
+You generally don't edit this manually, but it's good to know it's there.
+
+---
+
+### `initial-prompt.md`
+
+**What it is:** The onboarding prompt you paste at the start of your very first session.
+
+This file is generated at scaffold time and tailored to your project. For new projects, it tells the agent that the workspace is fresh and to wait for direction. For existing projects, it instructs the agent to do a recon pass — read the repo, understand the structure, populate `context.md` — before doing anything else.
+
+You only need this once (for the first session). After that, you use `OPEN SESSION` to resume. The file sticks around as a reference.
+
+→ See [Your first session](Your-first-session) for a full walkthrough.
+
+---
+
+### `ideas/`
+
+**What it is:** A staging area for ideas that aren't ready to be tasks yet.
+
+One file per idea, using the `idea-template.md` included in the directory. The rule: ideas live here until you review them. An agent should never pull something from `ideas/` onto the kanban without your approval.
+
+This solves a real problem: you don't want to lose an idea mid-session, but you also don't want an agent turning a half-formed thought into a TASK and starting work on it. Ideas land here first, you workshop them when ready.
+
+---
+
+### `session-summaries/`
+
+**What it is:** A log of every work session, written by the agent at session close.
+
+Filename format: `MM.DD.YYYY-agentname-summary.md`  
+Multiple sessions on the same day: `MM.DD.YYYY-02-agentname-summary.md`
+
+Each summary includes YAML front matter (date, agent, timezone, one-sentence outcome) and a short bullet log: what was done, what changed, what's blocked, what's next.
+
+When you open a new session — even days later — the agent reads the most recent summaries first. This is how it picks up where you left off without you having to re-explain everything.
+
+---
+
+### `supporting-artifacts/`
+
+**What it is:** A home for non-code project materials.
+
+Architecture diagrams, API specs, design mockups, research notes, exported reports — anything that informs the work but doesn't belong in the codebase itself. Having a defined place for this means agents know where to look (and where to put things) without cluttering the repo root or the session logs.
+
+---
+
+### `audit/`
+
+**What it is:** An audit trail directory, used in Standard and Strict governance modes.
+
+In practice, this is where high-stakes decisions, architecture choices, and significant changes get documented in a way that's separate from the session log. More relevant for regulated environments or team projects where you need a clear paper trail.
+
+---
+
+### `git-management/`
+
+**What it is:** Git governance templates and guidelines.
+
+Three files:
+- `git-guidelines.md` — a governance reference covering branch strategy, PR standards, board hygiene, and platform-specific notes for GitHub and GitLab
+- `issue-template.md` — a structured issue template with fields for description, acceptance criteria, risk, and type
+- `pull-request-template.md` — a PR/MR template covering summary, validation evidence, risk assessment, and a reviewer checklist
+
+These are meant to be used as the starting point for your actual GitHub/GitLab templates (which scaffy can also generate in the repo root — see `--platform`).
+
+---
+
+## Root-level files
+
+### `.gitignore`
+
+Scaffy generates a `.gitignore` that excludes `.collab/`, `.claude/`, `.codex/`, `.gemini/`, and other agent-specific directories from version control.
+
+If a `.gitignore` already exists in your project, scaffy won't touch it — instead, it writes the template to `.collab/.gitignore.template` so you can review and merge the relevant entries yourself.
+
+### `LICENSE`
+
+Generated when you pass `--license <type>`. Scaffy supports MIT, Apache-2.0, GPL-3.0, AGPL-3.0, BSD-2-Clause, BSD-3-Clause, MPL-2.0, Unlicense, and None.
+
+Like all files scaffy writes, this won't overwrite an existing `LICENSE` unless you pass `--force`.
+
+### Platform templates
+
+When you select `--platform github`, `--platform gitlab`, or `--platform azure-devops`, scaffy generates issue and PR/MR templates in the appropriate platform-specific directories.
+
+→ See [Platform templates](Platform-templates) for details.
