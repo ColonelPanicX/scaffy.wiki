@@ -112,7 +112,7 @@ The same process applies to any agent that reads files — Codex, Gemini, Cursor
 
 Here's something that trips up a lot of people coming from standard chatbots: **AI agents don't have persistent memory.**
 
-When you close a CLI agent conversation and open a new one, it doesn't remember what you talked about before. It has no access to previous conversations — each session starts completely fresh. AI coding agents work the same way. Every time you start a new session, the agent is starting from zero.
+When you close an AI chatbot conversation and open a new one, it doesn't remember what you talked about before. It has no access to previous conversations — each session starts completely fresh. AI coding agents work the same way. Every time you start a new session, the agent is starting from zero.
 
 This is fundamentally different from working with a human collaborator, who carries context in their head between meetings. With an AI agent, every session is like briefing a new contractor who has never seen your project before.
 
