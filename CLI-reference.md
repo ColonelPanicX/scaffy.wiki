@@ -22,7 +22,7 @@ If `--name` and `--path` are both provided, scaffy runs non-interactively. Other
 
 The name of the project. Used as the folder name for new projects.
 
-- **Format:** lowercase, hyphen-separated (e.g., `my-project`, `scaffy-demo`)
+- **Suggested format:** lowercase, hyphen-separated (e.g., `my-project`, `scaffy-demo`) — keeps things readable and consistent, but any name works
 - **Required for:** new projects in non-interactive mode
 - **Not used when:** running on an existing project (`--path` points to the project root)
 
