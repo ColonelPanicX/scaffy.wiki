@@ -28,7 +28,7 @@ That's it. Scaffy will walk you through everything with a short menu. Here's wha
 
 ---
 
-**Project name:** Type a short, lowercase name for your project. Use hyphens instead of spaces — something like `my-api` or `home-automation`. This is just a label for scaffy's internal files; it doesn't have to match anything exactly.
+**Project name:** Type a short name for your project. Use as simple naming convention, like all lowercase and hyphens instead of spaces, something like `my-api` or `home-automation`. This is just a label for scaffy's internal files; it doesn't have to match anything exactly.
 
 ---
 
