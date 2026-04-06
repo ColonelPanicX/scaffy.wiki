@@ -8,33 +8,69 @@ If you've used AI chatbots (ChatGPT, Claude.ai, etc.) but are newer to AI coding
 
 ## Step 1: Scaffold your project
 
-**New project:**
-```bash
-scaffy --name my-project --path ~/code --governance standard --platform github
-```
+Open a terminal and run:
 
-This creates `~/code/my-project/` with the full `.collab/` workspace inside it.
-
-**Existing project:**
-```bash
-cd ~/code/my-existing-project
-scaffy --path .
-```
-
-This installs `.collab/` into your existing project directory without touching any of your existing files.
-
-**Interactive mode** (if you want to be walked through it):
 ```bash
 scaffy
 ```
 
-Scaffy will prompt you for mode, path, governance, platform, and license.
+That's it. Scaffy will walk you through everything with a short menu. Here's what it asks and what to pick if you're not sure:
+
+---
+
+**What do you want to do?**
+```
+1) New scaffold   2) Existing project   3) Upgrade scaffold
+```
+- Pick **1** if you're starting a new project from scratch.
+- Pick **2** if you already have a project folder and want to add the workspace to it.
+- Pick **3** if you've used scaffy before and want to bring an older workspace up to date.
+
+---
+
+**Project name:** Type a short, lowercase name for your project. Use hyphens instead of spaces — something like `my-api` or `home-automation`. This is just a label for scaffy's internal files; it doesn't have to match anything exactly.
+
+---
+
+**Path:** Where should scaffy create (or add to) your project? You can type a full path like `/home/yourname/code`, or just `.` if you're already in the right directory. Scaffy will create a folder named after your project inside whatever path you give it.
+
+---
+
+**Governance mode:**
+```
+1) None   2) Lightweight   3) Standard   4) Strict
+```
+If you don't know what this means, pick **3 (Standard)**. It generates a full collaboration contract with sensible defaults — rules the AI agent follows during sessions. You can always change it later. (See [Governance modes](Governance-modes) for the full breakdown.)
+
+---
+
+**Platform:**
+```
+1) GitHub   2) GitLab   3) Azure DevOps   4) None
+```
+Pick whichever code hosting platform you use. If you don't use any of them, or you're not sure, pick **4 (None)**. This controls whether scaffy generates pull request templates for that platform.
+
+---
+
+**License:**
+```
+1) MIT   2) Apache 2.0   3) GPL 3.0   ... (and more)
+```
+If this is a personal project you want others to freely use, **MIT** is a safe default. If it's private or you don't care, pick **None**. (You can always add a license file later.)
+
+---
+
+When you're done answering the prompts, scaffy will print out what it created and where. You'll see a new `.collab/` folder inside your project directory.
+
+> **Prefer flags?** You can pass all of the above options directly on the command line and skip the menus entirely. See the [CLI reference](CLI-reference) page for the full flag list.
 
 ---
 
 ## Step 2: Find your initial prompt
 
-After scaffolding, open `.collab/initial-prompt.md`. You'll see something like this (for a new project):
+After scaffolding, open `.collab/initial-prompt.md` in your project directory. It contains a short block of text — this is what you'll paste into your AI agent to start the first session. It tells the agent where to find the workspace files and what to do with them before starting any work.
+
+For a new project it looks something like this:
 
 ```
 This project has a `.collab/` collaboration workspace. Before doing anything:
@@ -47,7 +83,7 @@ This project has a `.collab/` collaboration workspace. Before doing anything:
    drafting plans or tasks.
 ```
 
-For existing projects, it also instructs the agent to do a non-destructive recon pass — read the codebase, understand the structure, and populate `context.md` — before doing anything else.
+For existing projects, it also tells the agent to do a non-destructive recon pass — read the codebase, understand the structure, and populate `context.md` — before doing anything else.
 
 ---
 
