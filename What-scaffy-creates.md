@@ -83,13 +83,41 @@ You only need this once (for the first session). After that, you use `OPEN SESSI
 
 ---
 
-### `ideas/`
+### `agent-profile.md`
+
+**What it is:** A fill-in questionnaire for generating your agent instructions file.
+
+Six sections — project description, tech stack, key commands, conventions, guardrails, and an optional note about you. Write in plain text, however feels natural. There's no required format.
+
+Once filled out, use the prompt in `.collab/prompts/agent-md-prompt.md` to hand it to your AI agent. The agent reads the profile and produces a tailored `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, or whatever instructions file your agent reads on startup. This produces a better result than writing the file by hand — the agent can ask follow-up questions if the profile is sparse and knows the right format for its own instructions file.
+
+---
+
+### `brainstorm/`
 
 **What it is:** A staging area for ideas that aren't ready to be tasks yet.
 
-One file per idea, using the `idea-template.md` included in the directory. The rule: ideas live here until you review them. An agent should never pull something from `ideas/` onto the kanban without your approval.
+One file per idea, using `brainstorm-template.md` as a starting point. The rule: ideas live here until you review them. An agent should never pull something from `brainstorm/` onto the kanban without your approval.
 
 This solves a real problem: you don't want to lose an idea mid-session, but you also don't want an agent turning a half-formed thought into a TASK and starting work on it. Ideas land here first, you workshop them when ready.
+
+---
+
+### `prompts/`
+
+**What it is:** A directory for reusable agent prompts.
+
+Scaffy seeds this with `agent-md-prompt.md` — the prompt that tells your agent to read `agent-profile.md` and generate your instructions file. Add your own prompts here over time: code review prompts, planning prompts, anything you find yourself pasting repeatedly.
+
+---
+
+### `playbooks/`
+
+**What it is:** Reference playbooks for how you want work done on the project.
+
+Scaffy seeds this with `coding-playbook.md` — a generic, agent-agnostic coding standards guide covering project structure, code style, configuration and secrets handling, error handling, testing, git governance, guardrails, and common anti-patterns. It's opinionated enough to be useful out of the box and written to be adapted, not followed dogmatically.
+
+Add your own playbooks as the project grows — a deployment playbook, a security review playbook, whatever makes sense for your workflow.
 
 ---
 
