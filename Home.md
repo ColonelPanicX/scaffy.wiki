@@ -98,6 +98,7 @@ scaffy --upgrade --path ~/code/my-project
 | [Your first session](Your-first-session) | First AI agent session walkthrough + why OPEN/SAVE/CLOSE SESSION matters |
 | [Platform templates](Platform-templates) | GitHub, GitLab, Azure DevOps — what gets generated and how to use it |
 | [CLI reference](CLI-reference) | All flags, all options, with examples |
+| [scafrag](Scafrag) | Optional cross-project search companion — setup, commands, and example queries |
 
 ---
 
