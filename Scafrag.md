@@ -28,6 +28,18 @@ useful enough to surface the thing you half-remember from six months ago.
 
 ## Setup
 
+### Windows
+
+Download `scafrag.exe` from the [latest release](https://github.com/ColonelPanicX/scaffy/releases/latest).
+No Python required — run it directly from Command Prompt or PowerShell:
+
+```
+scafrag.exe index --root C:\Users\you\code
+scafrag.exe query "authentication"
+```
+
+### Mac / Linux
+
 Download `scafrag.py` from the [latest release](https://github.com/ColonelPanicX/scaffy/releases/latest)
 and place it wherever you keep `scaffy.py`.
 
