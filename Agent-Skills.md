@@ -1,0 +1,86 @@
+# Agent Skills
+
+Each major AI coding agent — Claude Code, Gemini CLI, and Codex CLI — has a way to package reusable instructions as an installable "skill." Scaffy ships a set of these in the [`skills/`](https://github.com/ColonelPanicX/scaffy/tree/main/skills) directory.
+
+**Nothing in scaffy requires them.** They're there if you want them.
+
+---
+
+## What a skill does
+
+Once installed, the skill gives your agent built-in knowledge of scaffy. Instead of explaining what scaffy is and how to invoke it each session, you type `/scaffy` — or in Codex's case, just describe what you want — and the agent already knows what to do.
+
+The skill tells the agent:
+
+- What scaffy is and what it generates
+- How to run it non-interactively with the right flags
+- How to upgrade an existing scaffold
+- Where to find the initial prompt after scaffolding
+
+---
+
+## The three skills
+
+| Agent | Invocation | File |
+|---|---|---|
+| Claude Code | `/scaffy` slash command | `skills/claude/scaffy.md` |
+| Gemini CLI | `/scaffy` slash command | `skills/gemini/scaffy.toml` |
+| Codex CLI | AI-activated | `skills/codex/scaffy/SKILL.md` |
+
+Claude Code and Gemini CLI use a slash command — you type `/scaffy` and the skill fires. Codex works differently: the skill lives in a known location and Codex pulls it in automatically when it detects that scaffolding is what you're after. No slash command, no explicit invocation.
+
+---
+
+## Installing
+
+Clone or download the scaffy repo, then copy the file for your agent:
+
+```bash
+# Claude Code — global install
+cp skills/claude/scaffy.md ~/.claude/commands/scaffy.md
+
+# Gemini CLI — global install
+cp skills/gemini/scaffy.toml ~/.gemini/commands/scaffy.toml
+
+# Codex CLI — global install
+cp -r skills/codex/scaffy ~/.codex/skills/scaffy
+```
+
+To install project-locally instead, copy to the equivalent directory inside your project root (`.claude/commands/`, `.gemini/commands/`, `.codex/skills/`) — the skill will only be active in that project.
+
+---
+
+## Using the skill
+
+### Claude Code and Gemini CLI
+
+Type `/scaffy` at the prompt. The agent will:
+
+1. Check if `scaffy` is on your PATH, then fall back to `python3 scaffy.py` in the current directory
+2. Ask for: project name, target path, governance mode, platform, and an optional description
+3. Run scaffy non-interactively with your answers
+4. Print the contents of `.collab/prompts/initial-prompt.md` — copy and paste it into a new agent session to kick things off
+
+You can skip the prompts by passing arguments directly after the command:
+
+```
+/scaffy my-project ~/code/projects
+```
+
+To upgrade an existing scaffold to the latest templates:
+
+```
+/scaffy upgrade ~/code/my-existing-project
+```
+
+### Codex CLI
+
+No explicit invocation needed. When you tell Codex something like *"set up a scaffy workspace for this project"* or *"initialize the .collab directory"*, it activates the skill automatically and walks through the same process.
+
+---
+
+## Do you need this?
+
+No. The skill is a convenience layer — useful if you scaffold projects regularly and don't want to re-explain scaffy each time. If you use scaffy occasionally or just prefer running it yourself, skip it entirely.
+
+Everything the skill knows is already in the [README](https://github.com/ColonelPanicX/scaffy) — the skill is just a shortcut so the agent has it at hand without you having to paste it in.

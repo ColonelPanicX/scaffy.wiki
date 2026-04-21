@@ -99,6 +99,7 @@ scaffy --upgrade --path ~/code/my-project
 | [Platform templates](Platform-templates) | GitHub, GitLab, Azure DevOps — what gets generated and how to use it |
 | [CLI reference](CLI-reference) | All flags, all options, with examples |
 | [scafrag](Scafrag) | Optional cross-project search companion — setup, commands, and example queries |
+| [Agent Skills](Agent-Skills) | Installable `/scaffy` skills for Claude Code, Gemini CLI, and Codex CLI |
 
 ---
 
