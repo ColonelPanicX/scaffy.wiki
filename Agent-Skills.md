@@ -16,7 +16,7 @@ The skill tells the agent:
 - How to run it non-interactively with the right flags
 - How to upgrade an existing scaffold
 - Where to find the initial prompt after scaffolding
-- How to run session protocols (open/save/close/save-chat) — Claude Code only
+- How to run session protocols (open/save/close/save-session) — Claude Code only
 
 ---
 

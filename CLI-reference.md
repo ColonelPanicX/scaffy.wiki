@@ -9,7 +9,7 @@ Complete reference for all `scaffy` flags and options.
 ```
 scaffy [--name NAME] [--path PATH] [--governance MODE] [--platform PLATFORM]
        [--license LICENSE] [--description TEXT]
-       [--upgrade] [--save-chat] [--session-id UUID] [--list-sessions]
+       [--upgrade] [--save-session] [--session-id UUID] [--list-sessions]
        [--init-git] [--force] [--dry-run]
 ```
 
@@ -155,7 +155,7 @@ Requires a `project.yaml` in `.collab/`. If it's missing, scaffy cannot determin
 
 ---
 
-### `--save-chat`
+### `--save-session`
 
 Exports the current Claude Code session to `.collab/chat-logs/` as a formatted markdown transcript.
 
@@ -167,13 +167,13 @@ Reads the most recently modified session JSONL from `~/.claude/projects/<slug>/`
 
 ```bash
 # Export current session (most recent) to .collab/chat-logs/
-scaffy --save-chat
+scaffy --save-session
 
 # Export a specific session by UUID prefix
-scaffy --save-chat --session-id 1a60eb36
+scaffy --save-session --session-id 1a60eb36
 
 # Run from a different project directory
-scaffy --save-chat --path ~/code/my-project
+scaffy --save-session --path ~/code/my-project
 ```
 
 ---
@@ -193,10 +193,10 @@ scaffy --list-sessions --path ~/code/my-project
 
 ### `--session-id UUID`
 
-Specifies a session UUID prefix to export with `--save-chat`. Defaults to the most recently modified session.
+Specifies a session UUID prefix to export with `--save-session`. Defaults to the most recently modified session.
 
 ```bash
-scaffy --save-chat --session-id 1a60eb36
+scaffy --save-session --session-id 1a60eb36
 ```
 
 ---
