@@ -9,7 +9,8 @@ Complete reference for all `scaffy` flags and options.
 ```
 scaffy [--name NAME] [--path PATH] [--governance MODE] [--platform PLATFORM]
        [--license LICENSE] [--description TEXT]
-       [--upgrade] [--init-git] [--force] [--dry-run]
+       [--upgrade] [--save-chat] [--session-id UUID] [--list-sessions]
+       [--init-git] [--force] [--dry-run]
 ```
 
 If `--name` and `--path` are both provided, scaffy runs non-interactively. Otherwise, it prompts for any missing values.
@@ -151,6 +152,52 @@ scaffy --upgrade --force --path ~/code/my-project
 ```
 
 Requires a `project.yaml` in `.collab/`. If it's missing, scaffy cannot determine the original settings and will abort.
+
+---
+
+### `--save-chat`
+
+Exports the current Claude Code session to `.collab/chat-logs/` as a formatted markdown transcript.
+
+Reads the most recently modified session JSONL from `~/.claude/projects/<slug>/` and renders user messages, assistant responses, and tool calls into readable markdown. The session UUID is written into the file header so you can trace it back to the raw JSONL.
+
+**Filename:** `MM.DD.YYYY-claude-chat.md`. If a file for today already exists, a sequence suffix is added: `MM.DD.YYYY-02-claude-chat.md`, `MM.DD.YYYY-03-claude-chat.md`, etc.
+
+> **Currently Claude Code only.** Gemini CLI and Codex CLI support coming soon.
+
+```bash
+# Export current session (most recent) to .collab/chat-logs/
+scaffy --save-chat
+
+# Export a specific session by UUID prefix
+scaffy --save-chat --session-id 1a60eb36
+
+# Run from a different project directory
+scaffy --save-chat --path ~/code/my-project
+```
+
+---
+
+### `--list-sessions`
+
+Lists the 10 most recent Claude Code sessions for the current project.
+
+```bash
+scaffy --list-sessions
+
+# List sessions for a specific project
+scaffy --list-sessions --path ~/code/my-project
+```
+
+---
+
+### `--session-id UUID`
+
+Specifies a session UUID prefix to export with `--save-chat`. Defaults to the most recently modified session.
+
+```bash
+scaffy --save-chat --session-id 1a60eb36
+```
 
 ---
 
