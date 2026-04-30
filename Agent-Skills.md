@@ -16,7 +16,7 @@ The skill tells the agent:
 - How to run it non-interactively with the right flags
 - How to upgrade an existing scaffold
 - Where to find the initial prompt after scaffolding
-- How to run session protocols (open/save/close/save-session) — Claude Code only
+- How to run session protocols (open/save/close/save-session)
 
 ---
 
@@ -87,9 +87,7 @@ The Claude skill also handles session protocols. If your project uses scaffy's s
 
 This is functionally identical to typing `OPEN SESSION` directly — but because it's a formal skill invocation rather than keyword detection, it tends to be more consistent, especially at the start of a new conversation when context is cold. The plain-text keywords still work; this is just an alternative path.
 
-**`SAVE CHAT`** exports the full session transcript to `.collab/chat-logs/` as a formatted markdown file. The session UUID is preserved in the header so you can always trace it back to the raw JSONL. Filename: `MM.DD.YYYY-claude-chat.md` (with a sequence suffix for multiple saves in one day).
-
-> **Currently Claude Code only.** Gemini CLI and Codex CLI support is coming soon — each CLI stores sessions differently, and support will be added once the storage paths and formats are confirmed.
+**`SAVE CHAT`** exports the full session transcript to `.collab/chat-logs/` as a formatted markdown file. The session UUID is preserved in the header so you can always trace it back to the raw source. Supported for Claude Code, Gemini CLI, and Codex CLI — scaffy auto-detects the running agent. You can also trigger it directly via `scaffy --save-session` (or with `--cli <agent>` to override detection).
 
 ### Codex CLI
 

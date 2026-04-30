@@ -157,20 +157,23 @@ Requires a `project.yaml` in `.collab/`. If it's missing, scaffy cannot determin
 
 ### `--save-session`
 
-Exports the current Claude Code session to `.collab/chat-logs/` as a formatted markdown transcript.
+Exports the current agent session to `.collab/chat-logs/` as a formatted markdown transcript.
 
-Reads the most recently modified session JSONL from `~/.claude/projects/<slug>/` and renders user messages, assistant responses, and tool calls into readable markdown. The session UUID is written into the file header so you can trace it back to the raw JSONL.
+Supported agents: Claude Code, Gemini CLI, and Codex CLI. Scaffy auto-detects the running agent from environment variables and the process tree. Override detection with `--cli` if needed.
 
-**Filename:** `MM.DD.YYYY-claude-chat.md`. If a file for today already exists, a sequence suffix is added: `MM.DD.YYYY-02-claude-chat.md`, `MM.DD.YYYY-03-claude-chat.md`, etc.
+The session UUID is written into the file header so you can trace it back to the raw source.
 
-> **Currently Claude Code only.** Gemini CLI and Codex CLI support coming soon.
+**Filename pattern:** `MM.DD.YYYY-<agent>-chat.md`. If a file for today already exists, a sequence suffix is added: `MM.DD.YYYY-02-claude-chat.md`, etc.
 
 ```bash
-# Export current session (most recent) to .collab/chat-logs/
+# Export most recent session (auto-detect agent)
 scaffy --save-session
 
 # Export a specific session by UUID prefix
 scaffy --save-session --session-id 1a60eb36
+
+# Force a specific agent
+scaffy --save-session --cli gemini
 
 # Run from a different project directory
 scaffy --save-session --path ~/code/my-project
@@ -180,10 +183,15 @@ scaffy --save-session --path ~/code/my-project
 
 ### `--list-sessions`
 
-Lists the 10 most recent Claude Code sessions for the current project.
+Lists the 10 most recent sessions for the current project. Supports Claude Code, Gemini CLI, and Codex CLI via `--cli`.
+
+After the list, scaffy prints a hint showing how to save a specific session by prefix.
 
 ```bash
 scaffy --list-sessions
+
+# List sessions for a specific agent
+scaffy --list-sessions --cli codex
 
 # List sessions for a specific project
 scaffy --list-sessions --path ~/code/my-project
@@ -193,10 +201,27 @@ scaffy --list-sessions --path ~/code/my-project
 
 ### `--session-id UUID`
 
-Specifies a session UUID prefix to export with `--save-session`. Defaults to the most recently modified session.
+Specifies a session UUID prefix to export with `--save-session`. Defaults to the most recently modified session. Only the first 8 characters are needed.
 
 ```bash
 scaffy --save-session --session-id 1a60eb36
+```
+
+---
+
+### `--cli CLI`
+
+Specifies which agent CLI to use for `--save-session` and `--list-sessions`. If omitted, scaffy auto-detects from environment variables (`CLAUDECODE`, `AI_AGENT`, `GEMINI_CLI`) and the process tree.
+
+| Value | Agent |
+|---|---|
+| `claude` | Claude Code |
+| `gemini` | Gemini CLI |
+| `codex` | Codex CLI |
+
+```bash
+scaffy --save-session --cli claude
+scaffy --list-sessions --cli gemini
 ```
 
 ---
@@ -280,17 +305,31 @@ scaffy --upgrade --force --path ~/code/my-project
 
 ## Interactive mode
 
-Run `scaffy` without `--name` and `--path` to use the interactive prompts:
+Run `scaffy` without `--name` and `--path` to launch the interactive wizard:
 
 ```
+╔════════════════════════════════════════╗
+║                scaffy                  ║
+║  Multi-agent project workspace setup   ║
+╚════════════════════════════════════════╝
+
+At any prompt: type  b  to go back,  q  to quit.
+
 What are you initializing?
-  1) New project
-  2) Existing project
-  3) Upgrade existing scaffold
+  [1] New project
+  [2] Existing project  (add .collab/ to a project that already exists)
+  [3] Upgrade existing scaffold  (add new files to an existing .collab/)
+  ────────────────────────────────────────────────────
+  [q] Quit
 Select [1-3]:
 ```
 
-Interactive mode walks through every option with a confirmation summary before writing anything.
+The wizard walks through every option — mode, target directory, project name, governance, platform, license, and description — then shows a summary and asks for confirmation before writing anything.
+
+At any prompt:
+- Type `b` to go back one step
+- Type `q` to quit immediately
+- At the first step, `b` shows a "nothing to go back to" message and re-asks the same prompt
 
 ---
 

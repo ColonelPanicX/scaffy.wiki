@@ -14,13 +14,15 @@ Open a terminal and run:
 scaffy
 ```
 
-That's it. Scaffy will walk you through everything with a short menu. Here's what it asks and what to pick if you're not sure:
+That's it. Scaffy will walk you through everything with a step-by-step wizard. At any prompt, type `b` to go back one step or `q` to quit. Here's what it asks and what to pick if you're not sure:
 
 ---
 
 **What do you want to do?**
 ```
-1) New scaffold   2) Existing project   3) Upgrade scaffold
+  [1] New project
+  [2] Existing project
+  [3] Upgrade existing scaffold
 ```
 - Pick **1** if you're starting a new project from scratch.
 - Pick **2** if you already have a project folder and want to add the workspace to it.
@@ -197,6 +199,6 @@ That's it. The overhead is low — maybe two minutes at the start and two at the
 
 **Don't skip CLOSE SESSION.** It feels optional when you're tired or in a hurry. It's not. The summary is what makes the next session fast.
 
-**Use the ideas directory.** If something comes up during a session that's worth tracking but isn't the current focus, tell the agent to drop it in `.collab/ideas/`. Don't let it get lost in the chat history.
+**Use the brainstorm directory.** If something comes up during a session that's worth tracking but isn't the current focus, tell the agent to drop it in `.collab/brainstorm/`. Don't let it get lost in the chat history.
 
 **Keep context.md current.** When something significant changes — new dependency, refactored entry point, changed conventions — update `context.md` during the session. It's the reference that never gets stale.
