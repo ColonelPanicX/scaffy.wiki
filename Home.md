@@ -100,6 +100,7 @@ scaffy --upgrade --path ~/code/my-project
 | [CLI reference](CLI-reference) | All flags, all options, with examples |
 | [scafrag](Scafrag) | Optional cross-project search companion — setup, commands, and example queries |
 | [Agent Skills](Agent-Skills) | Installable `/scaffy` skills for Claude Code, Gemini CLI, and Codex CLI |
+| [Optional Enhancements](Optional-Enhancements) | Recipes for power-user additions — chat log export, custom protocols, and more |
 
 ---
 
