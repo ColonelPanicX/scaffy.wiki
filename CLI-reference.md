@@ -157,23 +157,25 @@ Requires a `project.yaml` in `.collab/`. If it's missing, scaffy cannot determin
 
 ### `--save-session`
 
-Exports the current agent session to `.collab/chat-logs/` as a formatted markdown transcript.
+Exports the current agent session to `.collab/chat-logs/` as a formatted markdown transcript. Supported for Claude Code, Gemini CLI, and Codex CLI.
 
-Supported agents: Claude Code, Gemini CLI, and Codex CLI. Scaffy auto-detects the running agent from environment variables and the process tree. Override detection with `--cli` if needed.
+scaffy auto-detects the running agent when invoked from inside a chat session. If run from a plain terminal after the session ends, auto-detection is not possible and scaffy will prompt you to select the agent interactively. Use `--cli` to skip the prompt.
 
 The session UUID is written into the file header so you can trace it back to the raw source.
 
-**Filename pattern:** `MM.DD.YYYY-<agent>-chat.md`. If a file for today already exists, a sequence suffix is added: `MM.DD.YYYY-02-claude-chat.md`, etc.
+**Filename:** `MM.DD.YYYY-<agent>-chat.md`. If a file for today already exists, a sequence suffix is added: `MM.DD.YYYY-02-<agent>-chat.md`, etc.
 
 ```bash
-# Export most recent session (auto-detect agent)
+# Export current session — auto-detect agent (works from inside the chat session)
 scaffy --save-session
+
+# Specify agent explicitly (required when running from a plain terminal after the session)
+scaffy --save-session --cli gemini
+scaffy --save-session --cli codex
+scaffy --save-session --cli claude
 
 # Export a specific session by UUID prefix
 scaffy --save-session --session-id 1a60eb36
-
-# Force a specific agent
-scaffy --save-session --cli gemini
 
 # Run from a different project directory
 scaffy --save-session --path ~/code/my-project
@@ -183,18 +185,28 @@ scaffy --save-session --path ~/code/my-project
 
 ### `--list-sessions`
 
-Lists the 10 most recent sessions for the current project. Supports Claude Code, Gemini CLI, and Codex CLI via `--cli`.
-
-After the list, scaffy prints a hint showing how to save a specific session by prefix.
+Lists the 10 most recent sessions for the current project. Supports Claude Code, Gemini CLI, and Codex CLI via `--cli`. After the list, scaffy prints a hint showing how to save a specific session by prefix.
 
 ```bash
 scaffy --list-sessions
 
 # List sessions for a specific agent
+scaffy --list-sessions --cli gemini
 scaffy --list-sessions --cli codex
 
 # List sessions for a specific project
 scaffy --list-sessions --path ~/code/my-project
+```
+
+---
+
+### `--cli {claude,codex,gemini}`
+
+Specifies which agent CLI to use with `--save-session` and `--list-sessions`. scaffy auto-detects the agent when invoked from inside a live chat session, but cannot detect it when run from a plain terminal after the session ends. In that case, scaffy will prompt interactively — use `--cli` to skip the prompt.
+
+```bash
+scaffy --save-session --cli gemini
+scaffy --list-sessions --cli codex
 ```
 
 ---
