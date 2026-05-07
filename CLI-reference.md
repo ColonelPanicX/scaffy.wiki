@@ -8,9 +8,9 @@ Complete reference for all `scaffy` flags and options.
 
 ```
 scaffy [--name NAME] [--path PATH] [--governance MODE] [--platform PLATFORM]
-       [--license LICENSE] [--description TEXT]
-       [--upgrade] [--save-session] [--session-id UUID] [--list-sessions]
-       [--init-git] [--force] [--dry-run]
+       [--license LICENSE] [--description TEXT] [--ticket-prefix PREFIX]
+       [--upgrade] [--save-chat] [--session-id UUID] [--list-chats]
+       [--cli {claude,codex,gemini}] [--init-git] [--force] [--dry-run]
 ```
 
 If `--name` and `--path` are both provided, scaffy runs non-interactively. Otherwise, it prompts for any missing values.
@@ -155,7 +155,7 @@ Requires a `project.yaml` in `.collab/`. If it's missing, scaffy cannot determin
 
 ---
 
-### `--save-session`
+### `--save-chat`
 
 Exports the current agent session to `.collab/chat-logs/` as a formatted markdown transcript. Supported for Claude Code, Gemini CLI, and Codex CLI.
 
@@ -167,63 +167,42 @@ The session UUID is written into the file header so you can trace it back to the
 
 ```bash
 # Export current session — auto-detect agent (works from inside the chat session)
-scaffy --save-session
+scaffy --save-chat
 
 # Specify agent explicitly (required when running from a plain terminal after the session)
-scaffy --save-session --cli gemini
-scaffy --save-session --cli codex
-scaffy --save-session --cli claude
+scaffy --save-chat --cli gemini
+scaffy --save-chat --cli codex
+scaffy --save-chat --cli claude
 
 # Export a specific session by UUID prefix
-scaffy --save-session --session-id 1a60eb36
+scaffy --save-chat --session-id 1a60eb36
 
 # Run from a different project directory
-scaffy --save-session --path ~/code/my-project
+scaffy --save-chat --path ~/code/my-project
 ```
 
 ---
 
-### `--list-sessions`
+### `--list-chats`
 
 Lists the 10 most recent sessions for the current project. Supports Claude Code, Gemini CLI, and Codex CLI via `--cli`. After the list, scaffy prints a hint showing how to save a specific session by prefix.
 
 ```bash
-scaffy --list-sessions
+scaffy --list-chats
 
 # List sessions for a specific agent
-scaffy --list-sessions --cli gemini
-scaffy --list-sessions --cli codex
+scaffy --list-chats --cli gemini
+scaffy --list-chats --cli codex
 
 # List sessions for a specific project
-scaffy --list-sessions --path ~/code/my-project
+scaffy --list-chats --path ~/code/my-project
 ```
 
 ---
 
 ### `--cli {claude,codex,gemini}`
 
-Specifies which agent CLI to use with `--save-session` and `--list-sessions`. scaffy auto-detects the agent when invoked from inside a live chat session, but cannot detect it when run from a plain terminal after the session ends. In that case, scaffy will prompt interactively — use `--cli` to skip the prompt.
-
-```bash
-scaffy --save-session --cli gemini
-scaffy --list-sessions --cli codex
-```
-
----
-
-### `--session-id UUID`
-
-Specifies a session UUID prefix to export with `--save-session`. Defaults to the most recently modified session. Only the first 8 characters are needed.
-
-```bash
-scaffy --save-session --session-id 1a60eb36
-```
-
----
-
-### `--cli CLI`
-
-Specifies which agent CLI to use for `--save-session` and `--list-sessions`. If omitted, scaffy auto-detects from environment variables (`CLAUDECODE`, `AI_AGENT`, `GEMINI_CLI`) and the process tree.
+Specifies which agent CLI to use with `--save-chat` and `--list-chats`. scaffy auto-detects the agent when invoked from inside a live chat session, but cannot detect it when run from a plain terminal after the session ends. In that case, scaffy will prompt interactively — use `--cli` to skip the prompt.
 
 | Value | Agent |
 |---|---|
@@ -232,8 +211,19 @@ Specifies which agent CLI to use for `--save-session` and `--list-sessions`. If 
 | `codex` | Codex CLI |
 
 ```bash
-scaffy --save-session --cli claude
-scaffy --list-sessions --cli gemini
+scaffy --save-chat --cli gemini
+scaffy --list-chats --cli codex
+scaffy --save-chat --cli claude
+```
+
+---
+
+### `--session-id UUID`
+
+Specifies a session UUID prefix to export with `--save-chat`. Defaults to the most recently modified session. Only the first 8 characters are needed.
+
+```bash
+scaffy --save-chat --session-id 1a60eb36
 ```
 
 ---

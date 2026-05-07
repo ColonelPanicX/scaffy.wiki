@@ -43,12 +43,14 @@ A single command generates a ready-to-use `.collab/` workspace:
   kanban-board.md           ← your task board
   context.md                ← stable project facts
   project.yaml              ← machine-readable metadata
-  initial-prompt.md         ← paste this to start your first session
-  ideas/                    ← ideas before they're tasks
+  prompts/                  ← initial prompt, agent profile, agent-md generator
+  brainstorms/              ← ideas before they're tasks
   session-summaries/        ← logged work history
   supporting-artifacts/     ← diagrams, specs, research docs
   audit/                    ← audit trail
-  git-management/           ← git guidelines, issue/PR templates
+  guides/                   ← git guidelines reference doc
+  playbooks/                ← coding standards + per-mode git governance playbooks
+  playbooks/templates/      ← issue and PR fill-in-the-blank templates
 ```
 
 Plus, optionally: `.gitignore`, `LICENSE`, and platform-specific issue and PR templates for GitHub, GitLab, or Azure DevOps.

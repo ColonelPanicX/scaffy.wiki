@@ -93,11 +93,11 @@ Once filled out, use the prompt in `.collab/prompts/agent-md-prompt.md` to hand 
 
 ---
 
-### `brainstorm/`
+### `brainstorms/`
 
 **What it is:** A staging area for ideas that aren't ready to be tasks yet.
 
-One file per idea, using `brainstorm-template.md` as a starting point. The rule: ideas live here until you review them. An agent should never pull something from `brainstorm/` onto the kanban without your approval.
+One file per idea, using `brainstorm-template.md` as a starting point. The rule: ideas live here until you review them. An agent should never pull something from `brainstorms/` onto the kanban without your approval.
 
 This solves a real problem: you don't want to lose an idea mid-session, but you also don't want an agent turning a half-formed thought into a TASK and starting work on it. Ideas land here first, you workshop them when ready.
 
@@ -111,13 +111,39 @@ Scaffy seeds this with `agent-md-prompt.md` — the prompt that tells your agent
 
 ---
 
+### `guides/`
+
+**What it is:** Reference documentation explaining the *why* behind project conventions.
+
+Scaffy seeds this with `git-guidelines.md` — a platform-agnostic governance reference covering the four governance modes, branching strategy, label taxonomy, PR standards, board hygiene, exception paths, and platform-specific notes for GitHub and GitLab.
+
+Think of guides as the reading material. They explain policy, context, and rationale. When you want to know *why* a rule exists, or understand the full picture of a governance mode, you read a guide. When you want to know *what to do right now*, you reach for a playbook.
+
+---
+
 ### `playbooks/`
 
-**What it is:** Reference playbooks for how you want work done on the project.
+**What it is:** Step-by-step procedures for common operations on the project.
 
-Scaffy seeds this with `coding-playbook.md` — a generic, agent-agnostic coding standards guide covering project structure, code style, configuration and secrets handling, error handling, testing, git governance, guardrails, and common anti-patterns. It's opinionated enough to be useful out of the box and written to be adapted, not followed dogmatically.
+Scaffy seeds this with:
 
-Add your own playbooks as the project grows — a deployment playbook, a security review playbook, whatever makes sense for your workflow.
+- **`coding-playbook.md`** — a generic, agent-agnostic coding standards guide covering project structure, code style, configuration and secrets handling, error handling, testing, guardrails, and common anti-patterns. Opinionated enough to be useful out of the box, written to be adapted.
+
+- **`git-governance-lightweight.md`**, **`git-governance-standard.md`**, **`git-governance-strict.md`** — one execution playbook per governance mode. Each one covers the same set of operations — starting work, committing, opening a PR, merging, hotfixes — with the procedural detail appropriate for that mode. Lightweight is a few bullet points. Strict has approval gates, exception documentation requirements, and post-hoc review windows.
+
+These playbooks are what makes the `--governance` choice meaningful. The mode stored in `project.yaml` points your agent at the right playbook; the playbook tells it exactly how to operate.
+
+Add your own playbooks as the project grows — a deployment playbook, an incident response playbook, whatever makes sense for your workflow.
+
+### `playbooks/templates/`
+
+**What it is:** Fill-in-the-blank forms for issues and pull requests.
+
+Two files:
+- `issue-template.md` — a structured work item template with fields for description, proposed solution, acceptance criteria, test plan, risks, and definition of done. Works for GitHub Issues, GitLab Issues, Jira tickets, or wherever you track work.
+- `pull-request-template.md` — a PR/MR template covering summary, linked work items, scope, validation evidence, risk assessment, rollout and rollback plan, and a reviewer checklist.
+
+These are baseline starting points. Copy them into your platform's template directory (`.github/`, `.gitlab/`, `.azuredevops/`) to activate them — or use the `--platform` flag to have scaffy do that automatically at scaffold time.
 
 ---
 
@@ -149,17 +175,6 @@ Architecture diagrams, API specs, design mockups, research notes, exported repor
 In practice, this is where high-stakes decisions, architecture choices, and significant changes get documented in a way that's separate from the session log. More relevant for regulated environments or team projects where you need a clear paper trail.
 
 ---
-
-### `git-management/`
-
-**What it is:** Git governance templates and guidelines.
-
-Three files:
-- `git-guidelines.md` — a governance reference covering branch strategy, PR standards, board hygiene, and platform-specific notes for GitHub and GitLab
-- `issue-template.md` — a structured issue template with fields for description, acceptance criteria, risk, and type
-- `pull-request-template.md` — a PR/MR template covering summary, validation evidence, risk assessment, and a reviewer checklist
-
-These are meant to be used as the starting point for your actual GitHub/GitLab templates (which scaffy can also generate in the repo root — see `--platform`).
 
 ---
 

@@ -102,6 +102,22 @@ You set the mode once at scaffold time with `--governance`. It gets recorded in 
 
 ---
 
+## Governance playbooks
+
+Each mode now has a matching execution playbook in `.collab/playbooks/`:
+
+| Mode | Playbook |
+|---|---|
+| Lightweight | `git-governance-lightweight.md` |
+| Standard | `git-governance-standard.md` |
+| Strict | `git-governance-strict.md` |
+
+These playbooks translate the mode's principles into concrete steps — starting work, committing, opening PRs, merging, and hotfix paths. The companion reference document in `.collab/guides/git-guidelines.md` explains the *why* behind each mode; the playbooks cover the *how*.
+
+There is no playbook for None mode — the intentional absence of process is the point.
+
+---
+
 ## Upgrading your governance mode
 
 Governance mode is recorded in `project.yaml`. If you start with Lightweight and want to move to Standard later, the cleanest path is to run `scaffy --upgrade --force` — this refreshes the templates to match the Standard contract. You'll want to review `collab-contract.md` after to make sure the new rules fit your project's current state.
