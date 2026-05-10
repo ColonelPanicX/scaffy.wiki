@@ -57,7 +57,7 @@ To install project-locally instead, copy to the equivalent directory inside your
 
 Type `/scaffy` at the prompt. The agent will:
 
-1. Check if `scaffy` is on your PATH, then fall back to `python3 scaffy.py` in the current directory
+1. Verify `scaffy` is available (`scaffy --help`) — if not, prompt to install via `pip install scaffy` or the releases page
 2. Ask for: project name, target path, governance mode, platform, and an optional description
 3. Run scaffy non-interactively with your answers
 4. Print the contents of `.collab/prompts/initial-prompt.md` — copy and paste it into a new agent session to kick things off
@@ -74,9 +74,9 @@ To upgrade an existing scaffold to the latest templates:
 /scaffy upgrade ~/code/my-existing-project
 ```
 
-#### Session protocols (Claude Code only)
+#### Session protocols
 
-The Claude skill also handles session protocols. If your project uses scaffy's session conventions, you can trigger them via the skill instead of typing the plain-text keyword:
+All three skills support session protocols. If your project uses scaffy's session conventions, you can trigger them via the skill instead of typing the plain-text keyword:
 
 ```
 /scaffy open session
@@ -93,7 +93,7 @@ This is functionally identical to typing `OPEN SESSION` directly — but because
 
 ### Codex CLI
 
-No explicit invocation needed. When you tell Codex something like *"set up a scaffy workspace for this project"* or *"initialize the .collab directory"*, it activates the skill automatically and walks through the same process.
+No explicit invocation needed. When you tell Codex something like *"set up a scaffy workspace for this project"*, *"initialize the .collab directory"*, or *"open session"*, it activates the skill automatically and walks through the appropriate protocol.
 
 ---
 
