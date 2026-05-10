@@ -38,13 +38,13 @@ Clone or download the scaffy repo, then copy the file for your agent:
 
 ```bash
 # Claude Code — global install
-cp -r skills/claude/scaffy ~/.claude/skills/scaffy
+mkdir -p ~/.claude/skills && cp -r skills/claude/scaffy ~/.claude/skills/scaffy
 
 # Gemini CLI — global install
-cp -r skills/gemini/scaffy ~/.gemini/skills/scaffy
+mkdir -p ~/.gemini/skills && cp -r skills/gemini/scaffy ~/.gemini/skills/scaffy
 
 # Codex CLI — global install
-cp -r skills/codex/scaffy ~/.codex/skills/scaffy
+mkdir -p ~/.codex/skills && cp -r skills/codex/scaffy ~/.codex/skills/scaffy
 ```
 
 To install project-locally instead, copy to the equivalent directory inside your project root (`.claude/skills/`, `.gemini/skills/`, `.codex/skills/`) — the skill will only be active in that project.
