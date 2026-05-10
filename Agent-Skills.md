@@ -22,13 +22,13 @@ The skill tells the agent:
 
 ## The three skills
 
-| Agent | Invocation | File |
+| Agent | File | Invocation |
 |---|---|---|
-| Claude Code | `/scaffy` slash command | `skills/claude/scaffy.md` |
-| Gemini CLI | `/scaffy` slash command | `skills/gemini/scaffy.toml` |
-| Codex CLI | AI-activated | `skills/codex/scaffy/SKILL.md` |
+| Claude Code | `skills/claude/scaffy/SKILL.md` | `/scaffy` |
+| Gemini CLI | `skills/gemini/scaffy/SKILL.md` | `/scaffy` |
+| Codex CLI | `skills/codex/scaffy/SKILL.md` | AI-activated |
 
-Claude Code and Gemini CLI use a slash command — you type `/scaffy` and the skill fires. Codex works differently: the skill lives in a known location and Codex pulls it in automatically when it detects that scaffolding is what you're after. No slash command, no explicit invocation.
+Each skill is a folder containing a `SKILL.md` file. Claude Code and Gemini CLI use the folder name as the slash command identifier — you type `/scaffy` and the skill fires. Codex works differently: the skill lives in a known location and Codex pulls it in automatically when it detects that scaffolding is what you're after. No slash command, no explicit invocation.
 
 ---
 
@@ -38,16 +38,16 @@ Clone or download the scaffy repo, then copy the file for your agent:
 
 ```bash
 # Claude Code — global install
-cp skills/claude/scaffy.md ~/.claude/commands/scaffy.md
+cp -r skills/claude/scaffy ~/.claude/skills/scaffy
 
 # Gemini CLI — global install
-cp skills/gemini/scaffy.toml ~/.gemini/commands/scaffy.toml
+cp -r skills/gemini/scaffy ~/.gemini/skills/scaffy
 
 # Codex CLI — global install
 cp -r skills/codex/scaffy ~/.codex/skills/scaffy
 ```
 
-To install project-locally instead, copy to the equivalent directory inside your project root (`.claude/commands/`, `.gemini/commands/`, `.codex/skills/`) — the skill will only be active in that project.
+To install project-locally instead, copy to the equivalent directory inside your project root (`.claude/skills/`, `.gemini/skills/`, `.codex/skills/`) — the skill will only be active in that project.
 
 ---
 
@@ -89,7 +89,7 @@ This is functionally identical to typing `OPEN SESSION` directly — but because
 
 **`SAVE CHAT`** exports the full session transcript to `.collab/chat-logs/` as a formatted markdown file. The session UUID is preserved in the header so you can always trace it back to the raw source. Filename: `MM.DD.YYYY-<agent>-chat.md` (with a sequence suffix for multiple saves in one day). Supported for Claude Code, Gemini CLI, and Codex CLI.
 
-> **Auto-detection works from inside the chat session.** If you run `scaffy --save-session` from a plain terminal after the session ends, scaffy can't detect which agent you were using and will prompt you to select it. Use `scaffy --save-session --cli <agent>` to skip the prompt.
+> **Auto-detection works from inside the chat session.** If you run `scaffy --save-chat` from a plain terminal after the session ends, scaffy can't detect which agent you were using and will prompt you to select it. Use `scaffy --save-chat --cli <agent>` to skip the prompt.
 
 ### Codex CLI
 
