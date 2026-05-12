@@ -176,6 +176,28 @@ In practice, this is where high-stakes decisions, architecture choices, and sign
 
 ---
 
+### `project-plans/`
+
+**What it is:** A home for long-form plans, architecture documents, and multi-phase roadmaps.
+
+Scaffy seeds this with `project-plan-template.md` — a structured template covering goals, phases, constraints, risks, and success criteria. Use it for anything too big to live on the kanban board alone: a major feature redesign, a multi-sprint initiative, an infrastructure migration.
+
+The distinction from `supporting-artifacts/` is intent. Supporting artifacts are reference materials (diagrams, specs, research). Project plans are living documents — they get updated as work progresses, phases complete, and scope changes.
+
+---
+
+### `skills/`
+
+**What it is:** A directory for project-specific agent skills and slash commands.
+
+Agents like Claude Code and Gemini CLI support installable skill files that extend what your agent knows how to do. This directory is the canonical place to keep skills that are specific to this project — things like a `/deploy` command, a `/review` workflow, or a custom session protocol.
+
+To install a skill from here into your agent, copy the skill folder to the agent's skills directory (e.g., `~/.claude/skills/` for Claude Code).
+
+→ See [Agent skills](Agent-Skills) for details on the skills scaffy ships for its own workflow.
+
+---
+
 ---
 
 ## Root-level files
