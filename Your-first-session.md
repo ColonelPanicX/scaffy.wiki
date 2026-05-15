@@ -151,9 +151,12 @@ Type this at any point mid-session — especially before a long stretch of work,
 **What the agent does:**
 1. Writes a session summary to `.collab/session-summaries/` (new file, never overwrites)
 2. Updates `kanban-board.md` to reflect current task state
-3. Confirms the checkpoint was saved, then continues the session
+3. Generates a **re-entry prompt** — outputs it as a copyable block in chat, and saves it into the summary under `## Re-entry Prompt`
+4. Confirms the checkpoint was saved, then continues the session
 
 **Why it matters:** Context windows have limits. Long sessions accumulate a lot of back-and-forth, and at some point older context starts getting pushed out. A mid-session save means that even if the session dies unexpectedly or the context degrades, the next `OPEN SESSION` can reconstruct where you were.
+
+The re-entry prompt takes this further: if you want to **clear the context window and keep going**, just copy the re-entry prompt and paste it into the new chat. The agent picks up exactly where you left off without needing to re-read summaries.
 
 Think of it like hitting Ctrl+S on a document. You don't wait until you're done — you save as you go.
 
