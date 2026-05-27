@@ -68,9 +68,23 @@ When you're done answering the prompts, scaffy will print out what it created an
 
 ---
 
-## Step 2: Find your initial prompt
+## Step 2: Start your first session
 
-After scaffolding, open `.collab/initial-prompt.md` in your project directory. It contains a short block of text — this is what you'll paste into your AI agent to start the first session. It tells the agent where to find the workspace files and what to do with them before starting any work.
+You have two options for onboarding the agent:
+
+### Option A: Use the skill (recommended if installed)
+
+If you've installed the [scaffy skill](Agent-Skills), just type:
+
+```
+/scaffy initialize
+```
+
+The agent will read the full `.collab/` workspace, do a non-destructive recon of the repo, and seed the kanban if it's empty — all automatically. No copy-pasting needed.
+
+### Option B: Paste the initial prompt
+
+If you don't have the skill installed, open `.collab/prompts/initial-prompt.md` in your project directory. It contains a short block of text — paste it into your agent as the first message. It tells the agent where to find the workspace files and what to do with them before starting any work.
 
 For a new project it looks something like this:
 

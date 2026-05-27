@@ -16,7 +16,8 @@ The skill tells the agent:
 - How to run it non-interactively with the right flags
 - How to upgrade an existing scaffold
 - Where to find the initial prompt after scaffolding
-- How to run session protocols (open/save/close/save-session)
+- How to run session protocols (initialize/open/save/close/save-chat)
+- How to create and workshop brainstorms and project plans
 
 ---
 
@@ -76,16 +77,35 @@ To upgrade an existing scaffold to the latest templates:
 
 #### Session protocols
 
-All three skills support session protocols. If your project uses scaffy's session conventions, you can trigger them via the skill instead of typing the plain-text keyword:
+All three skills support session protocols and workspace commands. If your project uses scaffy's session conventions, you can trigger them via the skill instead of typing the plain-text keyword:
 
 ```
-/scaffy open session
-/scaffy save session
-/scaffy close session
-/scaffy save chat
+/scaffy initialize          # First-session onboarding — reads workspace, does repo recon, seeds kanban
+/scaffy open session        # Resume from latest session summary
+/scaffy save session        # Mid-session checkpoint with re-entry prompt
+/scaffy close session       # End-of-session summary and kanban update
+/scaffy save chat           # Export transcript to .collab/chat-logs/
+/scaffy brainstorm          # List brainstorms with statuses
+/scaffy brainstorm <title>  # Create or resume a brainstorm and start workshopping
+/scaffy project plan        # List project plans with statuses
+/scaffy project plan <title> # Create or resume a project plan and start workshopping
 ```
 
 This is functionally identical to typing `OPEN SESSION` directly — but because it's a formal skill invocation rather than keyword detection, it tends to be more consistent, especially at the start of a new conversation when context is cold. The plain-text keywords still work; this is just an alternative path.
+
+### Initialize vs Open Session
+
+**`/scaffy initialize`** is for the very first session in a project — when the agent has never seen the codebase before. It reads the full `.collab/` workspace including `collab-contract.md`, does a non-destructive recon of the repo (languages, entry points, build commands), and seeds the kanban with initial tasks if the board is empty. Use it once.
+
+**`/scaffy open session`** is for every session after that. It skips the contract and recon — just reads the latest summaries and kanban to get up to speed fast.
+
+### Brainstorm and Project Plan
+
+These two commands give your agent direct access to the brainstorm and project plan workflows without you needing to navigate to files manually.
+
+**`/scaffy brainstorm`** (no arguments) lists all brainstorm files with their current status (`drafting`, `workshopping`, `parked`, `graduated`). With a title — e.g. `/scaffy brainstorm caching layer` — it creates a new brainstorm file from the template and immediately starts workshopping: asking what the idea is about, filling in sections, and updating the discussion log as you talk.
+
+**`/scaffy project plan`** works the same way for structured plans. No arguments lists existing plans with statuses (`draft`, `active`, `complete`, `archived`). With a title, it creates the plan and starts collaborating on goals, phases, tasks, and risks. Neither command will create kanban entries or tickets without your explicit approval.
 
 **`SAVE CHAT`** exports the full session transcript to `.collab/chat-logs/` as a formatted markdown file. The session UUID is preserved in the header so you can always trace it back to the raw source. Filename: `MM.DD.YYYY-<agent>-chat.md` (with a sequence suffix for multiple saves in one day). Supported for Claude Code, Gemini CLI, and Codex CLI.
 
