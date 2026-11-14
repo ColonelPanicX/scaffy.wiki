@@ -134,7 +134,7 @@ refreshed by `scaffy --upgrade --force`.
 
 - **`initial-prompt.md`:** the first-session prompt scaffy prints when it finishes. For a new
   project it tells the agent the board is empty and to offer the North Star interview. For an
-  existing project it asks for a read-only recon of the repo first. You only need it once; after
+  existing project it asks for a read-only recon of the repo first, then the same North Star offer. You only need it once; after
   that, use `OPEN SESSION` (or run `/scaffy initialize` instead of pasting it at all).
 - **`agent-profile.md`:** a fill-in questionnaire (project description, tech stack, key commands,
   conventions, guardrails, a note about you). Plain text, no required format.

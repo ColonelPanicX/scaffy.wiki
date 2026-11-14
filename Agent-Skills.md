@@ -80,7 +80,7 @@ If scaffy isn't installed, the agent tells you to run `pipx install scaffy-colla
 
 | Command | What it does |
 |---|---|
-| `/scaffy initialize` | First session in a project. Reads the whole workspace including the contract, does a read-only scan of the repo (purpose, languages, entry points, build and test commands), adds starter recon tasks to the board's Inbox if it's empty, and reports what it found. Changes nothing in the repo. Use it once. |
+| `/scaffy initialize` | First session in a project. Reads the whole workspace including the contract, does a read-only scan of the repo (purpose, languages, entry points, build and test commands), adds starter recon tasks to the board's Inbox if it's empty, and reports what it found. Then it reads the North Star: if it's a draft, it offers to interview you; if it's agreed, it flags anything pulling away from it. Changes nothing in the repo. Use it once. |
 | `/scaffy open session` | Every session after that. Reads the latest summaries (newest by date, not filename), the board, context and an agreed North Star. Tells you what was done, what's in progress or blocked, and what's next, and flags work drifting from the North Star and items waiting in the inbox. |
 | `/scaffy save session` | Mid-session checkpoint. Writes a summary, updates the board, and gives you a **re-entry prompt** you can paste into a fresh chat to carry on. Then keeps working. |
 | `/scaffy close session` | Writes the session summary and updates the board. |

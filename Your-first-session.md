@@ -80,7 +80,7 @@ If you've installed the [scaffy skill](Agent-Skills), just type:
 /scaffy initialize
 ```
 
-The agent reads the full `.collab/` workspace, does a read-only scan of the repo, adds starter tasks to the board if it's empty, and reports what it found. No copy-pasting needed. (Install the skill from `.collab/skills/` in your new project; see [Agent Skills](Agent-Skills#installing).)
+The agent reads the full `.collab/` workspace, does a read-only scan of the repo, adds starter tasks to the board if it's empty, reports what it found, and offers to interview you for the North Star. No copy-pasting needed. (Install the skill from `.collab/skills/` in your new project; see [Agent Skills](Agent-Skills#installing).)
 
 ### Option B: Paste the initial prompt
 
@@ -101,7 +101,7 @@ This project has a `.collab/` collaboration workspace. Before doing anything:
    on your own.
 ```
 
-For existing projects, it instead tells the agent to do a read-only recon of the repo (purpose, languages, entry points, build and test commands, existing docs) and to add starter tasks to the board's Inbox, changing nothing until you approve.
+For existing projects, it instead tells the agent to do a read-only recon of the repo (purpose, languages, entry points, build and test commands, existing docs) and to add starter tasks to the board's Inbox, changing nothing until you approve. Then it offers the North Star interview.
 
 ---
 
