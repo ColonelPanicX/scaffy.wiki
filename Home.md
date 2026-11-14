@@ -1,6 +1,10 @@
 # scaffy
 
-**scaffy** bootstraps a `.collab/` collaboration workspace into any new or existing project — giving you and your AI agents a shared, structured memory from day one.
+**scaffy** builds one self-contained `.collab/` directory in your project where you, your AI
+agents and your working sessions hand off work without losing context.
+
+> **Coming from 1.x?** Version 2.0.0 reorganizes `.collab/`. See
+> [Upgrading from 1.x](Upgrading-from-1.x) before you run anything else.
 
 ---
 
@@ -8,67 +12,76 @@
 
 You can build however you want. Scaffy doesn't change that.
 
-But here's the thing: most projects, at some point, end up with questions that are hard to answer — *Why did we make that decision? What are we working on right now? Who was doing what?* — and the answers are scattered across chat logs, notes, apps, and memory. When you're working with AI agents, that problem gets worse fast, because agents don't remember anything between sessions.
+But most projects end up with questions that are hard to answer: *Why did we make that decision?
+What are we working on right now? Where were we headed?* The answers are scattered across chat
+logs, notes, apps and memory. With AI agents it gets worse fast, because agents don't remember
+anything between sessions.
 
 Scaffy adds a thin layer of structure that answers those questions without getting in your way:
 
-- A place for tasks (so there's always a clear "what's next")
-- A place for context (so any agent can get up to speed in seconds)
-- A place for session logs (so nothing falls through the cracks)
-- A place for ideas that aren't ready to be tasks yet
-- Templates for issues, PRs, and code review — already written
+- A task board, so there's always a clear "what's next"
+- A context file, so any agent gets up to speed in seconds
+- A North Star, so agents know what matters and notice when work drifts
+- Session summaries, so nothing falls through the cracks between chats
+- Places for ideas, plans and unsorted files that aren't tasks yet
+- A way for agents of different types to work together on one problem
+- Issue, PR and git-process templates, already written
 
-It's not a process framework. It's not a compliance tool. It's closer to a well-organized project folder with a few useful conventions baked in.
-
-> *"You can still build your apps however you want — but what if we added just a touch of structure? Might be better in the long run."*
+It's not a process framework or a compliance tool. It's closer to a well-organized project folder
+with a few useful conventions baked in.
 
 ---
 
 ## Who it's for
 
-- **Solo developers** who want to stop re-explaining their project to their AI agent every session
-- **Small teams** who need lightweight coordination without standing up a full project management stack
+- **Solo developers** who want to stop re-explaining their project to their agent every session
+- **People using more than one agent** (Claude Code, Codex CLI, Gemini CLI) on the same project
+- **Small teams** who need lightweight coordination without a full project-management stack
 - **Anyone new to AI-assisted development** who wants a guided starting point
-- **Enterprise/gov developers** who work in regulated environments and need auditability baked in from the start
+- **Regulated environments** that need auditability from the start
 
 ---
 
 ## What scaffy creates
 
-A single command generates a ready-to-use `.collab/` workspace:
-
 ```
 .collab/
-  collab-contract.md        ← rules your agent follows
-  kanban-board.md           ← your task board
-  context.md                ← stable project facts
-  project.yaml              ← machine-readable metadata
-  prompts/                  ← initial prompt, agent profile, agent-md generator
-  brainstorms/              ← ideas before they're tasks
-  session-summaries/        ← logged work history
-  supporting-artifacts/     ← diagrams, specs, research docs
-  audit/                    ← audit trail
-  guides/                   ← git guidelines reference doc
-  playbooks/                ← coding standards + per-mode git governance playbooks
-  playbooks/templates/      ← issue and PR fill-in-the-blank templates
+  collab-contract.md     rules your agent follows, including the session protocols
+  kanban-board.md        the task board
+  context.md             stable project facts
+  north-star.md          where the project is headed
+  project.yaml           machine-readable settings
+  readme.md              a map of this directory
+  prompts/               first-session prompt, agent profile, agent-instructions generator
+  session-summaries/     one summary per session
+  chat-logs/             full transcripts
+  brainstorms/           ideas before they're tasks, and brainstorm session records
+  project-plans/         long-form plans
+  inbox/                 drop zone for unsorted files
+  agent-bridge/          channels between agents of different types
+  audit/                 reports, reviews, decision records
+  playbooks/             coding, git guidelines, your governance mode, agent bridges
+  templates/             summaries, brainstorms, plans, issues, PRs
+  skills/                the scaffy skill for Claude, Codex and Gemini
 ```
 
-Plus, optionally: `.gitignore`, `LICENSE`, and platform-specific issue and PR templates for GitHub, GitLab, or Azure DevOps.
+Plus a `.gitignore`, an optional `LICENSE`, and optional issue and PR templates for GitHub,
+GitLab or Azure DevOps.
 
-→ [What scaffy creates](What-scaffy-creates) — detailed tour of every file
+→ [What scaffy creates](What-scaffy-creates) has a tour of every file.
 
 ---
 
 ## Quick start
 
-**Install** (symlink for global access):
+**Install:**
 
 ```bash
-ln -s /path/to/scaffy.py ~/.local/bin/scaffy
-chmod +x ~/.local/bin/scaffy
+pipx install scaffy-collab
 ```
 
-Or on Windows, use the standalone `scaffy.exe` from the [latest release](https://github.com/ColonelPanicX/scaffy/releases/latest).
+Or download `scaffy.py` (any OS, Python 3.10+) or `scaffy.exe` (Windows, no Python) from the
+[latest release](https://github.com/ColonelPanicX/scaffy/releases/latest).
 
 **Scaffold a new project:**
 
@@ -76,18 +89,21 @@ Or on Windows, use the standalone `scaffy.exe` from the [latest release](https:/
 scaffy --name my-project --path ~/code
 ```
 
-**Scaffold into an existing project:**
+**Add a workspace to an existing project:**
 
 ```bash
-cd ~/code/my-existing-project
-scaffy --path .
+scaffy --path ~/code/my-existing-project
 ```
 
-**Upgrade an existing scaffold to the latest templates:**
+**Upgrade a workspace to the current version:**
 
 ```bash
+scaffy --upgrade --dry-run --path ~/code/my-project
 scaffy --upgrade --path ~/code/my-project
 ```
+
+Then install the [agent skill](Agent-Skills) and run `/scaffy initialize`, or paste the
+first-session prompt scaffy prints. → [Your first session](Your-first-session)
 
 ---
 
@@ -95,19 +111,24 @@ scaffy --upgrade --path ~/code/my-project
 
 | Page | What's there |
 |---|---|
+| [Upgrading from 1.x](Upgrading-from-1.x) | Moving a 1.x workspace to the 2.0 layout, step by step |
 | [What scaffy creates](What-scaffy-creates) | Plain-English tour of every file and directory |
-| [Governance modes](Governance-modes) | None, Lightweight, Standard, Strict — what they actually mean |
-| [Your first session](Your-first-session) | First AI agent session walkthrough + why OPEN/SAVE/CLOSE SESSION matters |
-| [Platform templates](Platform-templates) | GitHub, GitLab, Azure DevOps — what gets generated and how to use it |
-| [CLI reference](CLI-reference) | All flags, all options, with examples |
-| [scafrag](Scafrag) | Optional cross-project search companion — setup, commands, and example queries |
-| [Agent Skills](Agent-Skills) | Installable `/scaffy` skills for Claude Code, Gemini CLI, and Codex CLI |
-| [Optional Enhancements](Optional-Enhancements) | Recipes for power-user additions — chat log export, custom protocols, and more |
+| [Your first session](Your-first-session) | First agent session walkthrough, and why OPEN/SAVE/CLOSE SESSION matter |
+| [Agent Skills](Agent-Skills) | The `/scaffy` skill for Claude Code, Gemini CLI and Codex CLI, and every command |
+| [North Star](North-Star) | The one-page statement of direction, and the interview that drafts it |
+| [Brainstorms and plans](Brainstorms-and-plans) | Brainstorms, facilitated brainstorm sessions, and project plans |
+| [Inbox](Inbox) | The drop zone for files you haven't sorted yet |
+| [Agent Bridge](Agent-Bridge) | Letting agents of different types work on one problem through shared files |
+| [Governance modes](Governance-modes) | None, Lightweight, Standard, Strict: what they mean |
+| [Platform templates](Platform-templates) | GitHub, GitLab, Azure DevOps: what gets generated |
+| [CLI reference](CLI-reference) | Every flag, with examples |
+| [scafrag](Scafrag) | Optional cross-project search companion |
+| [Optional Enhancements](Optional-Enhancements) | Small recipes for power users |
 
 ---
 
 ## Requirements
 
-- Python 3.9+ (for the `.py` script)
-- No external dependencies — stdlib only
-- Windows users: use `scaffy.exe`, no Python required
+- Python 3.10+ for `scaffy.py`
+- No external dependencies, standard library only
+- Windows: `scaffy.exe` needs no Python

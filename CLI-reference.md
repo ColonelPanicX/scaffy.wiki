@@ -53,7 +53,7 @@ scaffy --path /projects/legacy-app
 
 ### `--governance MODE`
 
-Sets the governance level. Recorded in `project.yaml` and shapes `collab-contract.md`.
+Sets the governance level. Recorded in `project.yaml`; shapes `collab-contract.md` and decides which git playbook ships (`.collab/playbooks/git-governance-<mode>.md`; `none` gets none).
 
 | Value | Description |
 |---|---|
@@ -135,7 +135,15 @@ Optional. Can also be set interactively. If omitted, `context.md` includes a pla
 
 Upgrades an existing `.collab/` scaffold to the latest templates.
 
-Reads `project.yaml` to recover original settings, then diffs the current templates against what's on disk and adds any missing files or directories. Does not overwrite existing files (unless `--force` is passed).
+Reads `project.yaml` to recover your original settings, then brings the workspace up to the current version:
+
+1. **Migrates** older layouts: moves `supporting-artifacts/` to `inbox/`, `guides/git-guidelines.md` to `playbooks/`, and templates into `templates/`. It never overwrites; when a file exists in both places, it reports a clash for you to merge by hand.
+2. **Adds** any missing directories and files.
+3. **Skips** files that already exist, unless you pass `--force`.
+
+With `--force`, scaffy-managed files (contract, `.collab/readme.md`, playbooks, templates, skills) are replaced, and each old version is saved first to `.collab/.upgrade-backups/<timestamp>/`. These are **never** replaced, even with `--force`: `kanban-board.md`, `context.md`, `north-star.md`, `project.yaml`, `prompts/initial-prompt.md`, `LICENSE`.
+
+Coming from 1.x, run the plain upgrade and then the `--force` one; the 1.x contract doesn't have the new protocols until it's refreshed. → [Upgrading from 1.x](Upgrading-from-1.x)
 
 ```bash
 # Upgrade the project in the current directory
@@ -147,7 +155,7 @@ scaffy --upgrade --path ~/code/my-project
 # See what would change without writing anything
 scaffy --upgrade --dry-run --path ~/code/my-project
 
-# Force-refresh all template files
+# Also refresh scaffy-managed files (backed up first)
 scaffy --upgrade --force --path ~/code/my-project
 ```
 
@@ -244,7 +252,9 @@ Skip this if the project already has a git repository. Running `git init` on an 
 
 Overwrites existing files.
 
-Without `--force`, scaffy skips any file that already exists. With `--force`, it overwrites them. This applies to all scaffold output — `.collab/` files, root-level files, platform templates, and `LICENSE`.
+Without `--force`, scaffy skips any file that already exists. With `--force`, it overwrites them. When scaffolding, this applies to all output: `.collab/` files, root-level files, platform templates and `LICENSE`.
+
+With `--upgrade`, `--force` is safer: it backs up every file it replaces to `.collab/.upgrade-backups/<timestamp>/`, and it never replaces your project state (kanban, context, North Star, project.yaml, initial prompt, LICENSE).
 
 ```bash
 scaffy --name my-project --path ~/code --force
@@ -294,11 +304,13 @@ scaffy --path ~/code/my-existing-app
 
 **Upgrade after a new scaffy release:**
 ```bash
+pipx upgrade scaffy-collab
 scaffy --upgrade --dry-run --path ~/code/my-project
 scaffy --upgrade --path ~/code/my-project
+scaffy --upgrade --force --path ~/code/my-project   # refresh the contract, playbooks, templates, skills
 ```
 
-**Force-refresh all templates (e.g., after changing governance mode in project.yaml):**
+**After changing governance mode in project.yaml:**
 ```bash
 scaffy --upgrade --force --path ~/code/my-project
 ```
@@ -337,10 +349,10 @@ At any prompt:
 
 ## Python version requirement
 
-scaffy requires Python 3.9 or later. It uses `zoneinfo` from the standard library, which was introduced in 3.9.
+scaffy requires Python 3.10 or later, and exits with a message on anything older.
 
 ```bash
-python3 --version   # must be 3.9+
+python3 --version   # must be 3.10+
 python3 scaffy.py --help
 ```
 

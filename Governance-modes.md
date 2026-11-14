@@ -104,7 +104,7 @@ You set the mode once at scaffold time with `--governance`. It gets recorded in 
 
 ## Governance playbooks
 
-Each mode now has a matching execution playbook in `.collab/playbooks/`:
+Each mode has a matching execution playbook. scaffy writes **only the one for your mode** to `.collab/playbooks/`:
 
 | Mode | Playbook |
 |---|---|
@@ -112,7 +112,7 @@ Each mode now has a matching execution playbook in `.collab/playbooks/`:
 | Standard | `git-governance-standard.md` |
 | Strict | `git-governance-strict.md` |
 
-These playbooks translate the mode's principles into concrete steps — starting work, committing, opening PRs, merging, and hotfix paths. The companion reference document in `.collab/guides/git-guidelines.md` explains the *why* behind each mode; the playbooks cover the *how*.
+These playbooks translate the mode's principles into concrete steps — starting work, committing, opening PRs, merging, and hotfix paths. The companion reference, `.collab/playbooks/git-guidelines.md`, explains the *why* behind each mode; the playbooks cover the *how*.
 
 There is no playbook for None mode — the intentional absence of process is the point.
 
@@ -120,6 +120,8 @@ There is no playbook for None mode — the intentional absence of process is the
 
 ## Upgrading your governance mode
 
-Governance mode is recorded in `project.yaml`. If you start with Lightweight and want to move to Standard later, the cleanest path is to run `scaffy --upgrade --force` — this refreshes the templates to match the Standard contract. You'll want to review `collab-contract.md` after to make sure the new rules fit your project's current state.
+Governance mode is recorded in `project.yaml`. To move from Lightweight to Standard (or any other change):
 
-You can also edit `project.yaml` directly to change the `governance_mode` value, then run `--upgrade`.
+1. Edit `governance_mode` in `.collab/project.yaml`.
+2. Run `scaffy --upgrade --force`. This writes the new mode's contract and adds its playbook. The old contract is backed up to `.collab/.upgrade-backups/<timestamp>/`, and your board, context and North Star aren't touched.
+3. Read the new `collab-contract.md` to check the rules fit where the project is now. The previous mode's playbook stays in `playbooks/`; delete it if you don't want it.

@@ -42,7 +42,7 @@ That's it. Scaffy will walk you through everything with a step-by-step wizard. A
 ```
 1) None   2) Lightweight   3) Standard   4) Strict
 ```
-If you don't know what this means, pick **3 (Standard)**. It generates a full collaboration contract with sensible defaults — rules the AI agent follows during sessions. You can always change it later. (See [Governance modes](Governance-modes) for the full breakdown.)
+If you don't know what this means, pick **3 (Standard)**. It generates a full collaboration contract with sensible defaults (the rules the AI agent follows during sessions) and the matching git playbook. You can change it later. (See [Governance modes](Governance-modes) for the full breakdown.)
 
 ---
 
@@ -80,7 +80,7 @@ If you've installed the [scaffy skill](Agent-Skills), just type:
 /scaffy initialize
 ```
 
-The agent will read the full `.collab/` workspace, do a non-destructive recon of the repo, and seed the kanban if it's empty — all automatically. No copy-pasting needed.
+The agent reads the full `.collab/` workspace, does a read-only scan of the repo, adds starter tasks to the board if it's empty, and reports what it found. No copy-pasting needed. (Install the skill from `.collab/skills/` in your new project; see [Agent Skills](Agent-Skills#installing).)
 
 ### Option B: Paste the initial prompt
 
@@ -94,12 +94,14 @@ This project has a `.collab/` collaboration workspace. Before doing anything:
 1. Read everything in `.collab/`: start with `collab-contract.md`, then `kanban-board.md`,
    `context.md`, and any summaries in `session-summaries/`.
 2. Commit to memory the session trigger phrases and their protocols from `collab-contract.md`:
-   `OPEN SESSION`, `SAVE SESSION`, and `CLOSE SESSION`.
+   `OPEN SESSION`, `SAVE SESSION`, `CLOSE SESSION`, and `SAVE CHAT`.
 3. The kanban board is empty — this is a new project. Wait for my direction before
    drafting plans or tasks.
+4. `north-star.md` is still a draft. Offer to interview me to fill it in; don't fill it in
+   on your own.
 ```
 
-For existing projects, it also tells the agent to do a non-destructive recon pass — read the codebase, understand the structure, and populate `context.md` — before doing anything else.
+For existing projects, it instead tells the agent to do a read-only recon of the repo (purpose, languages, entry points, build and test commands, existing docs) and to add starter tasks to the board's Inbox, changing nothing until you approve.
 
 ---
 
@@ -114,13 +116,19 @@ cd ~/code/my-project
 claude
 ```
 
-Paste the contents of `.collab/initial-prompt.md` as your first message.
+Run `/scaffy initialize`, or paste the contents of `.collab/prompts/initial-prompt.md` as your first message.
 
 Claude Code will read the workspace, internalize the contract and session protocols, and confirm it's ready. For existing projects, it will do the recon pass and then wait for your direction. For new projects, it will acknowledge the empty board and wait.
 
 ### Other agents
 
 The same process applies to any agent that reads files — Codex, Gemini, Cursor, Windsurf, etc. Paste the initial prompt, let the agent read the workspace, and proceed from there.
+
+---
+
+## Step 4: Set the North Star
+
+Once the agent is oriented, run `/scaffy north star` (or ask the agent to interview you for `north-star.md`). It takes 10 to 15 minutes: six short topics and one sentence that says where the project is headed. From then on, `OPEN SESSION` and brainstorm sessions check work against it. → [North Star](North-Star)
 
 ---
 
@@ -149,10 +157,10 @@ These are trigger phrases defined in `collab-contract.md`. When you type one of 
 Type this at the start of any session after the first.
 
 **What the agent does:**
-1. Reads the most recent 1-2 session summaries in `.collab/session-summaries/`
+1. Reads the most recent 1-2 session summaries in `.collab/session-summaries/` (newest by date, so January's summaries come after December's)
 2. Reads `kanban-board.md` for current task state
-3. Reads `context.md` for stable project facts
-4. Delivers a resume: what was accomplished last session, what's in progress or blocked, what's up next, any open questions
+3. Reads `context.md` for stable project facts, and `north-star.md` if it's agreed
+4. Delivers a resume: what was accomplished last session, what's in progress or blocked, what's up next, any open questions, any work pulling away from the North Star, and how many items are waiting in the inbox
 
 **Why it matters:** This is how the agent picks up exactly where you left off. Without it, you're starting cold every time. With it, you're back in context in about 30 seconds.
 
@@ -163,7 +171,7 @@ Type this at the start of any session after the first.
 Type this at any point mid-session — especially before a long stretch of work, or if you sense the context window getting full.
 
 **What the agent does:**
-1. Writes a session summary to `.collab/session-summaries/` (new file, never overwrites)
+1. Writes a session summary to `.collab/session-summaries/` (new file, never overwrites; the format is in `.collab/templates/session-summary-template.md`)
 2. Updates `kanban-board.md` to reflect current task state
 3. Generates a **re-entry prompt** — outputs it as a copyable block in chat, and saves it into the summary under `## Re-entry Prompt`
 4. Confirms the checkpoint was saved, then continues the session
@@ -216,6 +224,8 @@ That's it. The overhead is low — maybe two minutes at the start and two at the
 
 **Don't skip CLOSE SESSION.** It feels optional when you're tired or in a hurry. It's not. The summary is what makes the next session fast.
 
-**Use the brainstorm directory.** If something comes up during a session that's worth tracking but isn't the current focus, tell the agent to drop it in `.collab/brainstorm/`. Don't let it get lost in the chat history.
+**Use the brainstorm directory.** If something comes up during a session that's worth tracking but isn't the current focus, tell the agent to capture it with `/scaffy brainstorm <title>`. Don't let it get lost in the chat history. → [Brainstorms and plans](Brainstorms-and-plans)
+
+**Use the inbox.** Drop files you haven't sorted into `.collab/inbox/` and go through them with the agent when you have a minute. → [Inbox](Inbox)
 
 **Keep context.md current.** When something significant changes — new dependency, refactored entry point, changed conventions — update `context.md` during the session. It's the reference that never gets stale.

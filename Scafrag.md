@@ -21,7 +21,7 @@ useful enough to surface the thing you half-remember from six months ago.
 
 ## Requirements
 
-- Python 3.9+
+- Python 3.10+
 - No external dependencies — stdlib only, same as `scaffy.py`
 
 ---
@@ -97,7 +97,7 @@ scafrag context my-project
 scafrag context my-project --format markdown
 ```
 
-- Partial name matching supported — `scafrag context unraid` resolves to `unraid-optimization`
+- Partial name matching supported — `scafrag context billing` resolves to `billing-service`
 - Shows metadata, kanban lane counts, and the full content of `context.md`, `kanban-board.md`,
   `agent-profile.md`, and session summaries (truncated in text mode; use `--format json` for complete output)
 
@@ -175,7 +175,7 @@ scafrag query "terraform"
 **Find work in a specific domain:**
 ```bash
 scafrag query "compliance automation"
-scafrag query "homelab unraid"
+scafrag query "home automation"
 scafrag query "media pipeline"
 ```
 

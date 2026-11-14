@@ -1,124 +1,135 @@
 # Agent Skills
 
-Each major AI coding agent — Claude Code, Gemini CLI, and Codex CLI — has a way to package reusable instructions as an installable "skill." Scaffy ships a set of these in the [`skills/`](https://github.com/ColonelPanicX/scaffy/tree/main/skills) directory.
+Claude Code, Gemini CLI and Codex CLI can each load reusable instructions as a "skill." scaffy
+ships one for each, so your agent knows how to run scaffy and every session protocol without you
+explaining it.
 
-**Nothing in scaffy requires them.** They're there if you want them.
-
----
-
-## What a skill does
-
-Once installed, the skill gives your agent built-in knowledge of scaffy. Instead of explaining what scaffy is and how to invoke it each session, you type `/scaffy` — or in Codex's case, just describe what you want — and the agent already knows what to do.
-
-The skill tells the agent:
-
-- What scaffy is and what it generates
-- How to run it non-interactively with the right flags
-- How to upgrade an existing scaffold
-- Where to find the initial prompt after scaffolding
-- How to run session protocols (initialize/open/save/close/save-chat)
-- How to create and workshop brainstorms and project plans
+**Nothing in scaffy requires them.** The plain trigger phrases (`OPEN SESSION` and so on) work
+without a skill. The skill makes them more reliable, especially at the start of a fresh chat, and
+adds the commands for the North Star, brainstorm sessions, project plans and agent bridges.
 
 ---
 
-## The three skills
+## Where to get them
 
-| Agent | File | Invocation |
+Every scaffold includes all three:
+
+```
+.collab/skills/claude/scaffy/SKILL.md
+.collab/skills/codex/scaffy/SKILL.md
+.collab/skills/gemini/scaffy/SKILL.md
+```
+
+The same files are in the repo's [`skills/`](https://github.com/ColonelPanicX/scaffy/tree/main/skills)
+folder if you want to install one before scaffolding anything. Both copies come from one source in
+`scaffy.py`, so they always match.
+
+| Agent | Folder | How it's invoked |
 |---|---|---|
-| Claude Code | `skills/claude/scaffy/SKILL.md` | `/scaffy` |
-| Gemini CLI | `skills/gemini/scaffy/SKILL.md` | `/scaffy` |
-| Codex CLI | `skills/codex/scaffy/SKILL.md` | AI-activated |
-
-Each skill is a folder containing a `SKILL.md` file. Claude Code and Gemini CLI use the folder name as the slash command identifier — you type `/scaffy` and the skill fires. Codex works differently: the skill lives in a known location and Codex pulls it in automatically when it detects that scaffolding is what you're after. No slash command, no explicit invocation.
+| Claude Code | `skills/claude/scaffy/` | `/scaffy` |
+| Gemini CLI | `skills/gemini/scaffy/` | `/scaffy` |
+| Codex CLI | `skills/codex/scaffy/` | picked up automatically from what you ask |
 
 ---
 
 ## Installing
 
-Clone or download the scaffy repo, then copy the file for your agent:
+scaffy doesn't install skills for you. Copy the folder for your CLI:
 
 ```bash
-# Claude Code — global install
-mkdir -p ~/.claude/skills && cp -r skills/claude/scaffy ~/.claude/skills/scaffy
+# from a scaffolded project
+mkdir -p ~/.claude/skills && cp -r .collab/skills/claude/scaffy ~/.claude/skills/   # Claude Code
+mkdir -p ~/.gemini/skills && cp -r .collab/skills/gemini/scaffy ~/.gemini/skills/   # Gemini CLI
+mkdir -p ~/.codex/skills  && cp -r .collab/skills/codex/scaffy  ~/.codex/skills/    # Codex CLI
 
-# Gemini CLI — global install
-mkdir -p ~/.gemini/skills && cp -r skills/gemini/scaffy ~/.gemini/skills/scaffy
-
-# Codex CLI — global install
-mkdir -p ~/.codex/skills && cp -r skills/codex/scaffy ~/.codex/skills/scaffy
+# or from a clone of the scaffy repo: use skills/... in place of .collab/skills/...
 ```
 
-To install project-locally instead, copy to the equivalent directory inside your project root (`.claude/skills/`, `.gemini/skills/`, `.codex/skills/`) — the skill will only be active in that project.
+To install for one project only, copy into that project's `.claude/skills/`, `.gemini/skills/` or
+`.codex/skills/` instead.
+
+### Keeping it current
+
+The installed skill is a copy. After you upgrade scaffy:
+
+```bash
+scaffy --upgrade --force --path ~/code/my-project   # refreshes .collab/skills/ (old copies backed up)
+cp -r ~/code/my-project/.collab/skills/claude/scaffy ~/.claude/skills/
+```
 
 ---
 
-## Using the skill
+## Commands
 
-### Claude Code and Gemini CLI
+In Claude Code and Gemini CLI, type `/scaffy` followed by a command. In Codex, say the same thing
+in plain words ("open session", "start a brainstorm session on onboarding") and it pulls the skill
+in.
 
-Type `/scaffy` at the prompt. The agent will:
+### Scaffolding
 
-1. Verify `scaffy` is available (`scaffy --help`) — if not, prompt to install via `pip install scaffy` or the releases page
-2. Ask for: project name, target path, governance mode, platform, and an optional description
-3. Run scaffy non-interactively with your answers
-4. Print the contents of `.collab/prompts/initial-prompt.md` — copy and paste it into a new agent session to kick things off
+| Command | What it does |
+|---|---|
+| `/scaffy` | Scaffold a new project. The agent checks scaffy is installed, asks for name, path, governance mode, platform and an optional description, runs scaffy, and shows you the first-session prompt. |
+| `/scaffy my-project ~/code` | Same, with the name and path filled in |
+| `/scaffy upgrade ~/code/my-project` | Upgrade an existing workspace |
 
-You can skip the prompts by passing arguments directly after the command:
+If scaffy isn't installed, the agent tells you to run `pipx install scaffy-collab` (or
+`pip install scaffy-collab`) or download it from the releases page.
 
-```
-/scaffy my-project ~/code/projects
-```
+### Sessions
 
-To upgrade an existing scaffold to the latest templates:
+| Command | What it does |
+|---|---|
+| `/scaffy initialize` | First session in a project. Reads the whole workspace including the contract, does a read-only scan of the repo (purpose, languages, entry points, build and test commands), adds starter recon tasks to the board's Inbox if it's empty, and reports what it found. Changes nothing in the repo. Use it once. |
+| `/scaffy open session` | Every session after that. Reads the latest summaries (newest by date, not filename), the board, context and an agreed North Star. Tells you what was done, what's in progress or blocked, and what's next, and flags work drifting from the North Star and items waiting in the inbox. |
+| `/scaffy save session` | Mid-session checkpoint. Writes a summary, updates the board, and gives you a **re-entry prompt** you can paste into a fresh chat to carry on. Then keeps working. |
+| `/scaffy close session` | Writes the session summary and updates the board. |
+| `/scaffy save chat` | Exports the full transcript to `.collab/chat-logs/MM.DD.YYYY-<agent>-chat.md`. |
 
-```
-/scaffy upgrade ~/code/my-existing-project
-```
+### Direction and ideas
 
-#### Session protocols
+| Command | What it does |
+|---|---|
+| `/scaffy north star` | Interviews you to draft `north-star.md`, or reviews it if it's already agreed. → [North Star](North-Star) |
+| `/scaffy brainstorm` | Lists brainstorms with their status |
+| `/scaffy brainstorm <title>` | Creates or resumes a brainstorm and workshops it with you |
+| `/scaffy brainstorm session <topic>` | Runs a facilitated session: Frame, Diverge, Cluster, Converge, Close. → [Brainstorms and plans](Brainstorms-and-plans) |
+| `/scaffy project plan` | Lists project plans with their status |
+| `/scaffy project plan <title>` | Creates or resumes a plan and works through it with you |
 
-All three skills support session protocols and workspace commands. If your project uses scaffy's session conventions, you can trigger them via the skill instead of typing the plain-text keyword:
+### Agent bridges
 
-```
-/scaffy initialize          # First-session onboarding — reads workspace, does repo recon, seeds kanban
-/scaffy open session        # Resume from latest session summary
-/scaffy save session        # Mid-session checkpoint with re-entry prompt
-/scaffy close session       # End-of-session summary and kanban update
-/scaffy save chat           # Export transcript to .collab/chat-logs/
-/scaffy brainstorm          # List brainstorms with statuses
-/scaffy brainstorm <title>  # Create or resume a brainstorm and start workshopping
-/scaffy project plan        # List project plans with statuses
-/scaffy project plan <title> # Create or resume a project plan and start workshopping
-```
+| Command | What it does |
+|---|---|
+| `/scaffy bridge` | Lists bridges, each role's status, and whether they're open or closed |
+| `/scaffy bridge open <name>` | Opens a bridge to an agent of a different type; this agent is the initiator |
+| `/scaffy bridge check [name]` | Reads the bridge and replies if there's something to answer. Given a path from another project, this agent joins as the responder. |
+| `/scaffy bridge close [name]` | Initiator: posts the closing summary. Responder: acknowledges it. |
 
-This is functionally identical to typing `OPEN SESSION` directly — but because it's a formal skill invocation rather than keyword detection, it tends to be more consistent, especially at the start of a new conversation when context is cold. The plain-text keywords still work; this is just an alternative path.
+→ [Agent Bridge](Agent-Bridge)
 
-### Initialize vs Open Session
+None of these commands creates kanban tasks or tickets without your approval.
 
-**`/scaffy initialize`** is for the very first session in a project — when the agent has never seen the codebase before. It reads the full `.collab/` workspace including `collab-contract.md`, does a non-destructive recon of the repo (languages, entry points, build commands), and seeds the kanban with initial tasks if the board is empty. Use it once.
+---
 
-**`/scaffy open session`** is for every session after that. It skips the contract and recon — just reads the latest summaries and kanban to get up to speed fast.
+## Initialize vs Open Session
 
-### Brainstorm and Project Plan
+**`/scaffy initialize`** is for the very first session, when the agent has never seen the project.
+It reads the contract and scans the repo. Run it once.
 
-These two commands give your agent direct access to the brainstorm and project plan workflows without you needing to navigate to files manually.
+**`/scaffy open session`** is for every session after that. It skips the contract and the scan and
+reads only the current state, so it's quick.
 
-**`/scaffy brainstorm`** (no arguments) lists all brainstorm files with their current status (`drafting`, `workshopping`, `parked`, `graduated`). With a title — e.g. `/scaffy brainstorm caching layer` — it creates a new brainstorm file from the template and immediately starts workshopping: asking what the idea is about, filling in sections, and updating the discussion log as you talk.
+## Save Chat outside a session
 
-**`/scaffy project plan`** works the same way for structured plans. No arguments lists existing plans with statuses (`draft`, `active`, `complete`, `archived`). With a title, it creates the plan and starts collaborating on goals, phases, tasks, and risks. Neither command will create kanban entries or tickets without your explicit approval.
-
-**`SAVE CHAT`** exports the full session transcript to `.collab/chat-logs/` as a formatted markdown file. The session UUID is preserved in the header so you can always trace it back to the raw source. Filename: `MM.DD.YYYY-<agent>-chat.md` (with a sequence suffix for multiple saves in one day). Supported for Claude Code, Gemini CLI, and Codex CLI.
-
-> **Auto-detection works from inside the chat session.** If you run `scaffy --save-chat` from a plain terminal after the session ends, scaffy can't detect which agent you were using and will prompt you to select it. Use `scaffy --save-chat --cli <agent>` to skip the prompt.
-
-### Codex CLI
-
-No explicit invocation needed. When you tell Codex something like *"set up a scaffy workspace for this project"*, *"initialize the .collab directory"*, or *"open session"*, it activates the skill automatically and walks through the appropriate protocol.
+`scaffy --save-chat` detects the agent when it's run from inside a chat. From a plain terminal
+after the session has ended, it can't tell, so it asks; pass `--cli claude|codex|gemini` to skip
+the question. → [CLI reference](CLI-reference#--save-chat)
 
 ---
 
 ## Do you need this?
 
-No. The skill is a convenience layer — useful if you scaffold projects regularly and don't want to re-explain scaffy each time. If you use scaffy occasionally or just prefer running it yourself, skip it entirely.
-
-Everything the skill knows is already in the [README](https://github.com/ColonelPanicX/scaffy) — the skill is just a shortcut so the agent has it at hand without you having to paste it in.
+No. Everything the skill knows is in the contract and the README. The skill is a shortcut, so the
+agent has it to hand instead of you pasting it in. If you use several agents or scaffold often, it
+saves a lot of re-explaining.
