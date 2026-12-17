@@ -115,5 +115,7 @@ draft; run `/scaffy north star` when you have 10 to 15 minutes to fill it in.
 - **Changing governance mode.** Edit `governance_mode` in `.collab/project.yaml`, then run
   `scaffy --upgrade --force` to add that mode's playbook and contract.
 - **`.collab/.gitignore.template`.** If your project already has a `.gitignore`, scaffy writes its
-  version here instead of touching yours. Merge any lines you want, then delete it.
+  version here instead of touching yours. Merge any lines you want, then delete it. `--upgrade`
+  also lists any agent entries (`.collab/`, agent folders, `AGENTS.md` / `CLAUDE.md` /
+  `GEMINI.md`) your `.gitignore` lacks.
 - **Anything you added yourself** (extra playbooks, prompts, files in `audit/`) is left alone.

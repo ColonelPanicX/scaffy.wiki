@@ -34,7 +34,8 @@ first and agents second.
   skills/
 ```
 
-> **Note:** `.collab/` is gitignored by default. Session logs, board state and half-formed ideas
+> **Note:** `.collab/` is gitignored by default, as are the agent instruction files (see
+> [`.gitignore`](#gitignore)). Session logs, board state and half-formed ideas
 > are working material. They're useful during active work, but you don't want them in your repo
 > history or in code review.
 
@@ -139,7 +140,8 @@ refreshed by `scaffy --upgrade --force`.
 - **`agent-profile.md`:** a fill-in questionnaire (project description, tech stack, key commands,
   conventions, guardrails, a note about you). Plain text, no required format.
 - **`agent-md-prompt.md`:** paste this into your agent after filling in the profile, and it writes
-  a tailored `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` or equivalent for the project root.
+  one tailored `AGENTS.md` for the project root, plus `CLAUDE.md` and `GEMINI.md` that contain
+  only `@AGENTS.md`, so every agent reads the same instructions. Edit `AGENTS.md` only.
 
 Add your own prompts here over time: review prompts, planning prompts, anything you paste often.
 
@@ -291,11 +293,18 @@ scaffy doesn't install them. Copy the one for your CLI to where it loads skills 
 
 ### `.gitignore`
 
-Excludes `.collab/`, `.claude/`, `.codex/`, `.gemini/` and other agent folders from version
-control.
+Keeps agent material out of version control: `.collab/`, the agent folders (`.claude/`,
+`.codex/`, `.gemini/`) and, since 2.0.2, the agent instruction files (`AGENTS.md`, `CLAUDE.md`,
+`GEMINI.md`). They describe how your agents work, not how the project works, and they often
+hold local paths and personal notes you don't want in a public repo.
+
+**Opting out:** to commit any of them, delete its line from `.gitignore`. A file git already
+tracks stays tracked until you run `git rm --cached <file>` (the file stays on disk).
 
 If your project already has a `.gitignore`, scaffy leaves it alone and writes its version to
-`.collab/.gitignore.template` so you can merge the lines you want.
+`.collab/.gitignore.template` so you can merge the lines you want. Since 2.0.3, `scaffy` and
+`scaffy --upgrade` also print any of the entries above that your `.gitignore` lacks, as lines to
+add.
 
 ### `LICENSE`
 
